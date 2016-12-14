@@ -74,6 +74,7 @@ helm install local/openstack --namespace=openstack
 The following charts are meant to provide libraries, lookup routines, and other common elements to all other charts.  They are not meant to be installed directly.
 
 - common
+- bootstrap
 
 ## Control Plane Charts
 
