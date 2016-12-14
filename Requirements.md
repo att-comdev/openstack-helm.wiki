@@ -1,5 +1,3 @@
-Requirements
-
 ## Requirements
 
 ### helm
