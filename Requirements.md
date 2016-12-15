@@ -20,7 +20,7 @@ This can be accomplished with a [kubeadm](http://kubernetes.io/docs/getting-star
 kubeadm init --use-kubernetes-version v1.5.0
 ```
 
-Note that in addition to Kubernetes 1.5.0, you will need to replace the kube-controller-manager container with one that supports the rbd utilities.  We have made a convenient container that you can drop in as a replacement.  It is a ubuntu based container with the ceph tools and the kube-controller-manager binary from the 1.5.0 release available as a [Dockerfile](https://github.com/att-comdev/dockerfiles/tree/master/kube-controller-manager) or a quay.io image you can update in your kubeadm manifest ```/etc/kubernetes/manifests/kube-controller-manager.json``` directly with ```image: quay.io/attcomdev/kube-controller-manager:v1.5.0```
+Note that in addition to Kubernetes 1.5.0, you will need to replace the kube-controller-manager container with one that supports the rbd utilities.  We have made a convenient container that you can drop in as a replacement.  It is a ubuntu based container with the ceph tools and the kube-controller-manager binary from the 1.5.0 release available as a [Dockerfile](https://github.com/att-comdev/dockerfiles/tree/master/kube-controller-manager) or a [quay.io image](https://quay.io/repository/attcomdev/kube-controller-manager?tab=tags) you can update in your kubeadm manifest ```/etc/kubernetes/manifests/kube-controller-manager.json``` directly with ```image: quay.io/attcomdev/kube-controller-manager:v1.5.0```
 
 The kubelet should pick up the change and restart the container.
 
