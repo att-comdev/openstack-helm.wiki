@@ -1,4 +1,4 @@
-# Milestone 0.1.0 (Jan 10th, 2017) #43
+## Milestone 0.1.0 (Jan 10th, 2017) #43
 ### MaaS (Baremetal Provisioning)
 ### Ceph (Persistent Storage)
 ### Mariadb (Database, Clustered)
