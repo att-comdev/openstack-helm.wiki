@@ -1,4 +1,4 @@
-## Milestone 0.1.0 (Jan 10th, 2017) [#43]
+## Milestone 0.1.0 (Jan 10th, 2017) [#43](https://github.com/att-comdev/aic-helm/issues/43)
 
 MaaS (Baremetal Provisioning)
 
