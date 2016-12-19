@@ -39,42 +39,14 @@ Finally, you need to install Sigil to help in the generation of Ceph Secrets. Yo
 curl -L https://github.com/gliderlabs/sigil/releases/download/v0.4.0/sigil_0.4.0_Linux_x86_64.tgz | tar -zxC /usr/local/bin
 ```
 
-## QuickStart
-
-You can start aic-helm fairly quickly.  Assuming the above requirements are met, you can install the charts in a layered approach.  Today, the openstack chart is only tied to the mariadb sub-chart.  We will continue to add other OpenStack components into the openstack parent chart as they are validated.
-
-Note that the openstack parent chart should always be used as it does some prepatory work for the openstack namespace for subcharts, such as ensuring ceph secrets are available to all subcharts.
-
-```
-# label all known nodes as candidates for pods
-kubectl label nodes node-type=storage --all
-kubectl label nodes openstack-control-plane=enabled --all
-
-# move into the aic-helm directory
-cd aic-helm
-
-# generate secrets (ceph, etc.)
-export osd_cluster_network=10.32.0.0/12
-export osd_public_network=10.32.0.0/12
-cd common/utils/secret-generator
-./generate_secrets.sh all `./generate_secrets.sh fsid`
-cd ../../..
-
-# now you are ready to build aic-helm
-helm serve . &
-make
-
-# install
-helm install local/chef --namespace=ceph
-helm install local/openstack --namespace=openstack
-```
-
 ## Shared Charts
 
 The following charts are meant to provide libraries, lookup routines, and other common elements to all other charts.  They are not meant to be installed directly.
 
 - common
 - bootstrap
+
+The common chart houses endpoint lookup routines, template blocks we intend to share, and the bootstrap chart initializes a namespace for openstack-helm chart installation, which mainly ensures ceph secrets are present.  If you manages these yourself, you do not need to leverage the bootstrap chart.
 
 ## Control Plane Charts
 
