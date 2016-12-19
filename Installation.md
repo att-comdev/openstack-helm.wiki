@@ -24,6 +24,11 @@ cd aic-helm
 export osd_cluster_network=10.32.0.0/12
 export osd_public_network=10.32.0.0/12
 
+# on every node that will receive ceph instances, 
+# create some local directories used as nodeDirs
+# for persistent storage
+mkdir -p /var/lib/aic-helm/ceph
+
 # generate secrets (ceph, etc.)
 cd common/utils/secret-generator
 ./generate_secrets.sh all `./generate_secrets.sh fsid`
