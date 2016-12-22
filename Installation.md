@@ -40,7 +40,7 @@ helm repo add local http://localhost:8879/charts
 make
 
 # install ceph
-helm install --name=ceph local/chef --namespace=ceph
+helm install --name=ceph local/ceph --namespace=ceph
 
 # bootstrap the openstack namespace for chart installation
 helm install --name=bootstrap local/bootstrap --namespace=openstack
