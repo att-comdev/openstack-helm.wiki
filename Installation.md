@@ -129,10 +129,7 @@ nameserver 192.168.1.70
 nameserver 8.8.8.8
 search svc.cluster.local jinkit.com
 admin@kubenode01:~$
-
-
-
-
+```
 
 
 
