@@ -8,7 +8,7 @@ In order to drive towards a production-ready solution, our aim is to provide a c
 # Quickstart (Bare Metal)
 Our walk through will help you set up a bare metal environment, using `kubeadm` on Ubuntu 16.04. The assumption is that you have a working `kubeadm` environment, and your environment is at a working state, **prior** to deploying a CNI-SDN. This is only to standardize our deployment process, and limit questions to a known working deployment. This will expand as the project becomes more mature.
 
-If you’re environment looks like this, you should be good to continue:
+If you’re environment looks like this, you are ready to continue:
 ```
 admin@kubenode01:~$ kubectl get pods -o wide --all-namespaces
 NAMESPACE     NAME                                       READY     STATUS              RESTARTS   AGE       IP              NODE
@@ -34,7 +34,7 @@ Now it is time to deploy a CNI-enabled SDN. We have selected Calico (see version
 ```
 admin@kubenode01:~$ kubectl apply -f http://docs.projectcalico.org/v2.0/getting-started/kubernetes/installation/hosted/kubeadm/calico.yaml
 ```
-**NOTE:** If you are using a 192.168.0.0/16 network, you will need to [modify line 42(https://gist.github.com/v1k0d3n/a152b1f5b8db5a8ae9c8c7da575a9694#file-calico-kubeadm-hosted-yml-L42) for the `cidr` range of the `ippool`. This must be a `/16` range or higher, as the `kube-controller-manager` will hand out `/24` ranges to each of the nodes. We have included a sample comparison of the changes you may need for comparison [here](http://docs.projectcalico.org/v2.0/getting-started/kubernetes/installation/hosted/kubeadm/calico.yaml) and [here](https://gist.github.com/v1k0d3n/a152b1f5b8db5a8ae9c8c7da575a9694#file-calico-kubeadm-hosted-yml-L42).
+**NOTE:** If you are using a 192.168.0.0/16 network, you will need to [modify line 42](https://gist.github.com/v1k0d3n/a152b1f5b8db5a8ae9c8c7da575a9694#file-calico-kubeadm-hosted-yml-L42) for the `cidr` range of the `ippool`. This must be a `/16` range or higher, as the `kube-controller-manager` will hand out `/24` ranges to each of the nodes. We have included a sample comparison of the changes you may need for comparison [here](http://docs.projectcalico.org/v2.0/getting-started/kubernetes/installation/hosted/kubeadm/calico.yaml) and [here](https://gist.github.com/v1k0d3n/a152b1f5b8db5a8ae9c8c7da575a9694#file-calico-kubeadm-hosted-yml-L42).
 
 Once this is deployed, you may want to view your Calico deployment by downloading the recommended version of [calicoctl](https://github.com/projectcalico/calicoctl/releases), and performing the following command:
 ```
